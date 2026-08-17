@@ -1,0 +1,11 @@
+# Test-only dependencies. Install with:
+#   pip install -r requirements.txt -r requirements-dev.txt
+#
+# pytest is required to run tests/test_email_verification.py,
+# tests/test_hint_tracking.py and tests/test_instructor_analytics.py (real
+# FastAPI app + TestClient integration tests) — it was previously used by
+# the test suite but never declared anywhere, so a clean checkout following
+# only requirements.txt could never actually run `pytest tests/ -v` as the
+# README and every test file's own docstring instruct.
+-r requirements.txt
+pytest==8.3.4

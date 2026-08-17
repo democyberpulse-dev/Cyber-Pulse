@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip show *)",
+      "Bash(python -m py_compile app/*.py app/routers/*.py)",
+      "Bash(python -c \"import fastapi; print\\(fastapi.__file__\\)\")",
+      "Bash(python -m venv .venv_check)"
+    ]
+  }
+}

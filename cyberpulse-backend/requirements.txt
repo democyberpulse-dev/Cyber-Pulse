@@ -1,0 +1,20 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+# 2.0.36 fails to map declarative models (`Mapped[str | None]` columns raise
+# "descriptor '__getitem__' requires a 'typing.Union' object but received a
+# 'tuple'" at import time) on newer Python typing internals (confirmed on
+# 3.14). 2.0.44 is the latest 2.0.x patch and fixes this without any code
+# changes needed — still fully within the SQLAlchemy 2.0 API this app uses.
+sqlalchemy==2.0.44
+# 2.10.4's pydantic-core has no prebuilt wheel for newer Python versions
+# (e.g. 3.14 at the time of writing), so `pip install` falls back to
+# compiling pydantic-core from source (Rust), which fails on machines
+# without a working Rust+MSVC toolchain. 2.13.4 ships prebuilt wheels and
+# is a drop-in replacement (no pydantic v1->v2-style breaking changes).
+pydantic[email]==2.13.4
+pydantic-settings==2.7.0
+python-jose[cryptography]==3.3.0
+bcrypt==4.2.0
+python-multipart==0.0.20
+httpx==0.28.1
+itsdangerous==2.2.0

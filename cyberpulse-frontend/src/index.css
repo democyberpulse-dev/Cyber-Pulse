@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, .dark {
+    --button-outline: rgba(255, 255, 255, 0.1);
+    --badge-outline: rgba(255, 255, 255, 0.05);
+
+    --opaque-button-border-intensity: 9;
+
+    --elevate-1: rgba(255, 255, 255, 0.04);
+    --elevate-2: rgba(255, 255, 255, 0.09);
+
+    /* Deep Navy Background #020617 */
+    --background: 229 84% 5%;
+    --foreground: 210 40% 98%;
+
+    /* Subtle gray border */
+    --border: 217 33% 17%;
+
+    /* Dark Cards #111827 */
+    --card: 221 39% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 221 39% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary Brand Purple #8B5CF6 */
+    --primary: 258 91% 66%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary Accent Cyan #06B6D4 */
+    --secondary: 189 95% 43%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    /* Accent */
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Destructive #EF4444 */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success #22C55E */
+    --success: 142 71% 45%;
+    /* Warning #F59E0B */
+    --warning: 38 92% 50%;
+    /* Blue #2563EB */
+    --info: 221 83% 53%;
+
+    --input: 217 33% 17%;
+    --ring: 258 91% 66%;
+
+    --chart-1: 258 91% 66%;
+    --chart-2: 189 95% 43%;
+    --chart-3: 221 83% 53%;
+    --chart-4: 142 71% 45%;
+    --chart-5: 38 92% 50%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Glowing utilities */
+.glow-primary {
+  box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.5);
+}
+.glow-primary-lg {
+  box-shadow: 0 0 35px -5px hsl(var(--primary) / 0.6);
+}
+.glow-secondary {
+  box-shadow: 0 0 20px -5px hsl(var(--secondary) / 0.5);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+}
